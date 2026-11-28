@@ -11,7 +11,7 @@ variable "project" {
 }
 
 variable "domain_name" {
-  description = "Existing Route53 PUBLIC hosted zone, e.g. joindevops.online. Holds the app record and the per-tier records the VMs use to reach each other."
+  description = "Existing Route53 PUBLIC hosted zone, e.g. devsecs.online. Holds the app record and the per-tier records the VMs use to reach each other."
   type        = string
 }
 

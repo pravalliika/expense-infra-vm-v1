@@ -4,7 +4,7 @@
 #   expense.<domain>                         -> ALB (the app)
 #   frontend.<domain>, backend.<domain>,
 #   mysql.<domain>                           -> private IPs (VM-to-VM traffic)
-domain_name = "joindevops.online"
+domain_name = "devsecs.online"
 
 # Your public IP, /32. Find it with: curl -s https://checkip.amazonaws.com
 admin_cidr = "203.0.113.10/32"
