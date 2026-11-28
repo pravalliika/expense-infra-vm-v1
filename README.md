@@ -89,7 +89,7 @@ Every taggable AWS resource gets `Project=expense`, `Environment=lab`,
 | | `terraform_data.app_ready` | `https://expense.<domain>/api/health/ready` must answer 200 | | 1 |
 
 **Read, not created:** the Route53 hosted zone (`data.aws_route53_zone`), the
-AMI (`data.aws_ami.joindevops`) and the availability zones.
+AMI (`data.aws_ami.sre-devops`) and the availability zones.
 
 **Not created on purpose:** no NAT gateway, no EC2 key pair (password SSH), no
 exporters or monitoring VM, no Auto Scaling group, no remote state.

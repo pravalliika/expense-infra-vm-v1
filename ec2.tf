@@ -1,5 +1,5 @@
 # Course AMI: RHEL 9 DevOps practice image (SSH user ec2-user).
-data "aws_ami" "joindevops" {
+data "aws_ami" "sre-devops" {
   most_recent = true
   owners      = ["973714476881"]
 
@@ -43,7 +43,7 @@ resource "random_password" "jwt_secret" {
 # only orders creation; it never forces a replacement.
 
 resource "aws_instance" "mysql" {
-  ami                         = data.aws_ami.joindevops.id
+  ami                         = data.aws_ami.sre-devops.id
   instance_type               = var.mysql_instance_type
   subnet_id                   = aws_subnet.public["a"].id
   vpc_security_group_ids      = [aws_security_group.mysql.id]
@@ -69,7 +69,7 @@ resource "aws_instance" "mysql" {
 }
 
 resource "aws_instance" "backend" {
-  ami                         = data.aws_ami.joindevops.id
+  ami                         = data.aws_ami.sre-devops.id
   instance_type               = var.backend_instance_type
   subnet_id                   = aws_subnet.public["b"].id
   vpc_security_group_ids      = [aws_security_group.backend.id]
@@ -102,7 +102,7 @@ resource "aws_instance" "backend" {
 }
 
 resource "aws_instance" "frontend" {
-  ami                         = data.aws_ami.joindevops.id
+  ami                         = data.aws_ami.sre-devops.id
   instance_type               = var.frontend_instance_type
   subnet_id                   = aws_subnet.public["a"].id
   vpc_security_group_ids      = [aws_security_group.frontend.id]
